@@ -1,0 +1,10 @@
+-- Question 1: Setting output to input immediately from the start
+--
+-- How equations work in Lustre:
+-- - In Lustre, equations represent continuous dataflow streams.
+-- - Writing O = I means O takes the value of I in every single tick, 
+--   including the first instant.
+node Test1_immediate (I: bool) returns (O: bool);
+let
+  O = I;
+tel

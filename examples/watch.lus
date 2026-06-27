@@ -1,0 +1,11 @@
+          node COUNTER(X: bool) returns (Y: bool);
+          let
+          Y = false -> X and not pre(X);
+          tel
+          node WATCH (X1, X2, X3: bool) returns (Z: bool);
+          var seenX1, seenX2: bool;
+          let
+          Z = COUNTER(seenX1 and seenX2);
+          seenX1 = false -> not X3 and (X1 or pre(seenX1));
+          seenX2 = false -> not X3 and (X2 or pre(seenX2));
+          tel

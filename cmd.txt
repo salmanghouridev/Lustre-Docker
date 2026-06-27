@@ -1,0 +1,1 @@
+docker compose run --rm lustre-env ./run_lustre.sh tutorial/q2.lus

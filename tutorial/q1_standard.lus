@@ -1,0 +1,14 @@
+-- Question 1: Initializing output to false at the first instant
+-- 
+-- How -> (Initialization Operator) works in Lustre:
+-- - The -> operator is the "followed by" operator.
+-- - X = A -> B means:
+--   * At Tick 1 (first instant): X takes the value of A.
+--   * At all subsequent Ticks (2, 3, ...): X takes the value of B.
+-- 
+-- In this node, O is initialized to false at Tick 1.
+-- From Tick 2 onwards, O takes the value of the input I.
+node Test1 (I: bool) returns (O: bool);
+let
+  O = false -> I;
+tel

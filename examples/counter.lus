@@ -1,0 +1,7 @@
+-- Simple synchronous counter in Lustre V6
+-- Increments by 1 each clock cycle, resets to 0 if 'reset' is true.
+
+node counter(reset: bool) returns (val: int);
+let
+  val = 0 -> if reset then 0 else (pre val + 1);
+tel

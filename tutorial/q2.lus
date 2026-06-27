@@ -1,0 +1,23 @@
+-- Question 2: Memory operator pre() and tracing
+--
+-- How pre() (previous) operator works in Lustre:
+-- - pre(X) returns the value of X at the *previous* instant.
+-- - Since there is no previous instant at Tick 1, pre(X) is undefined at Tick 1.
+-- - Therefore, pre() must ALWAYS be initialized using the -> operator (e.g. false -> pre(...) ).
+--
+-- Tracing the equations:
+--   temp = false -> pre(temp) or (A and B);
+--   O = false -> (A and B) and pre(temp);
+--
+-- Trace Table matching the solution:
+-- Tick:   1  2  3  4  5  6  7
+-- A:      1  0  1  1  0  1  0
+-- B:      0  0  1  0  0  1  1
+-- temp:   0  0  1  1  1  1  1   -- (temp becomes 1 at Tick 3 when A & B are true, and stays 1 due to pre(temp))
+-- O:      0  0  0  0  0  1  0   -- (O becomes 1 only at Tick 6 when A & B are true AND temp was true in Tick 5)
+node Test2 (A: bool; B:bool) returns (O: bool);
+var temp: bool;
+let
+  temp = false -> pre(temp) or (A and B);
+  O = false -> (A and B) and pre(temp);
+tel

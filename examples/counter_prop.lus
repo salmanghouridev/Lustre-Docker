@@ -1,0 +1,13 @@
+-- Formal verification example for Kind2
+-- This program models a counter and defines two properties to verify.
+
+node counter_prop(reset: bool) returns (val: int);
+let
+  val = 0 -> if reset then 0 else (pre val + 1);
+
+  -- Property 1: The counter is always non-negative (invariant).
+  --%PROPERTY "non_negative" val >= 0;
+
+  -- Property 2: Fails after 5 cycles (used to demonstrate counterexample generation).
+  --%PROPERTY "always_less_than_5" val < 5;
+tel

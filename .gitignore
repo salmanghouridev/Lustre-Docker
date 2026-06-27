@@ -1,0 +1,15 @@
+# Ignore all compiler-generated executables at the root level
+/*.exec
+
+# Ignore compiler-generated C/H files at the root level
+/*.c
+/*.h
+
+# Ignore compiler-generated shell runner scripts at the root level
+/*.sh
+# DO NOT ignore our launcher and runner scripts
+!/run.sh
+!/run_lustre.sh
+
+# macOS system files
+.DS_Store

@@ -1,0 +1,15 @@
+services:
+  lustre-env:
+    image: salmanghori/lustre-env:latest
+    # Force native platform for Apple Silicon
+    platform: linux/arm64
+    container_name: lustre_dev_container
+    volumes:
+      # Mount the current directory on the host to /workspace inside the container
+      - .:/workspace
+    # Enable interactive shell access
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    environment:
+      - TERM=xterm-256color

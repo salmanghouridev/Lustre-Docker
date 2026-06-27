@@ -1,0 +1,22 @@
+-- Question 3: Latch with Reset Logic
+--
+-- Objective:
+-- - Output 'O' goes high when A or B are high.
+-- - Output 'O' stays high (remembers its value) until R (reset) goes high.
+--
+-- Why the original equation was wrong:
+-- - The original equation: O = false -> ((A or B) or not pre(O)) and R;
+-- - Bug 1: It used 'and R' instead of 'and not R'. This means it only stayed high when reset R was active.
+-- - Bug 2: It used 'or not pre(O)' which inverted the memory feedback, causing oscillation.
+--
+-- Corrected Equation:
+--   O = false -> ((A or B) or pre(O)) and not R;
+--
+-- Tracing:
+-- - If R is false: 'not R' is true, so the output behaves as: (A or B) or pre(O).
+--   If A or B becomes true, O becomes true, and stays true in subsequent cycles via pre(O).
+-- - If R is true: 'not R' is false, so O becomes false immediately, resetting the latch.
+node Test3 (A: bool; B:bool; R:bool) returns (O: bool);
+let
+  O = false -> ((A or B) or pre(O)) and not R;
+tel
